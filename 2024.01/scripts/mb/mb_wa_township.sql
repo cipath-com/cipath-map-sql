@@ -1,0 +1,13 @@
+DROP TABLE IF EXISTS mb_wa_township;
+CREATE TABLE mb_wa_township (id BIGINT NOT NULL AUTO_INCREMENT KEY, grid_key VARCHAR(20) NOT NULL, label VARCHAR(255) NOT NULL, max_latitude REAL NOT NULL, max_longitude REAL NOT NULL, min_latitude REAL NOT NULL, min_longitude REAL NOT NULL, points TEXT NOT NULL);
+CREATE INDEX mb_wa_township_grid_key ON mb_wa_township(grid_key);
+CREATE INDEX mb_wa_township_min_longitude ON mb_wa_township(min_longitude);
+CREATE INDEX mb_wa_township_max_longitude ON mb_wa_township(max_longitude);
+CREATE INDEX mb_wa_township_min_latitude ON mb_wa_township(min_latitude);
+CREATE INDEX mb_wa_township_max_latitude ON mb_wa_township(max_latitude);
+CREATE INDEX mb_wa_township_all ON mb_wa_township(max_latitude, min_latitude, max_longitude, min_longitude);
+INSERT INTO `mb_wa_township` (grid_key, max_latitude, min_latitude, max_longitude, min_longitude, label, points) VALUES ('WA-29-027', 51.361721, 51.301836, -101.400535, -101.429027, '27-29 WA,51.3317785,-101.414781', '51.347385,-101.429027,51.333182,-101.429018,51.318566,-101.428936,51.301836,-101.428802,51.301845,-101.424078,51.30191,-101.400556,51.303587,-101.400535,51.361721,-101.400766,51.361691,-101.428934');
+INSERT INTO `mb_wa_township` (grid_key, max_latitude, min_latitude, max_longitude, min_longitude, label, points) VALUES ('WA-29-028', 51.449205, 51.36173, -101.400218, -101.428944, '28-29 WA,51.4054675,-101.414581', '51.361871,-101.428944,51.36173,-101.424286,51.361901,-101.400776,51.420259,-101.400272,51.449016,-101.400218,51.449205,-101.428632');
+INSERT INTO `mb_wa_township` (grid_key, max_latitude, min_latitude, max_longitude, min_longitude, label, points) VALUES ('WA-29-029', 51.536707, 51.449197, -101.400051, -101.429135, '29-29 WA,51.492952,-101.414593', '51.522097,-101.429135,51.464061,-101.428901,51.449386,-101.428641,51.449339,-101.423737,51.449197,-101.400227,51.493082,-101.400051,51.536611,-101.400612,51.536707,-101.423346,51.536701,-101.423636,51.536544,-101.42897');
+INSERT INTO `mb_wa_township` (grid_key, max_latitude, min_latitude, max_longitude, min_longitude, label, points) VALUES ('WA-29-030', 51.621356, 51.536725, -101.40049, -101.428979, '30-29 WA,51.5790405,-101.4147345', '51.536725,-101.428979,51.536792,-101.400622,51.609488,-101.40049,51.621356,-101.40067,51.621336,-101.423152,51.621288,-101.428482,51.609405,-101.428598,51.580376,-101.428826,51.565561,-101.428895');
+INSERT INTO `table_boundary` (table_name, max_latitude, min_latitude, max_longitude, min_longitude, max_grid_key, min_grid_key) VALUES ('mb_wa_township', 51.621356, 51.301836, -101.400051, -101.429135, 'WA-29-030', 'WA-29-027');

@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS mb_wa_range;
+CREATE TABLE mb_wa_range (id BIGINT NOT NULL AUTO_INCREMENT KEY, grid_key VARCHAR(20) NOT NULL, label VARCHAR(255) NOT NULL, max_latitude REAL NOT NULL, max_longitude REAL NOT NULL, min_latitude REAL NOT NULL, min_longitude REAL NOT NULL, points TEXT NOT NULL);
+CREATE INDEX mb_wa_range_grid_key ON mb_wa_range(grid_key);
+CREATE INDEX mb_wa_range_min_longitude ON mb_wa_range(min_longitude);
+CREATE INDEX mb_wa_range_max_longitude ON mb_wa_range(max_longitude);
+CREATE INDEX mb_wa_range_min_latitude ON mb_wa_range(min_latitude);
+CREATE INDEX mb_wa_range_max_latitude ON mb_wa_range(max_latitude);
+CREATE INDEX mb_wa_range_all ON mb_wa_range(max_latitude, min_latitude, max_longitude, min_longitude);
+INSERT INTO `mb_wa_range` (grid_key, max_latitude, min_latitude, max_longitude, min_longitude, label, points) VALUES ('WA-[13-*]-[27-30]', 51.621356, 51.301836, -101.400051, -101.429135, 'WA-[13-*]-[27-30],51.461596,-101.414593', '51.522097,-101.429135,51.347385,-101.429027,51.333182,-101.429018,51.318566,-101.428936,51.301836,-101.428802,51.301845,-101.424078,51.30191,-101.400556,51.303587,-101.400535,51.493082,-101.400051,51.609488,-101.40049,51.621356,-101.40067,51.621336,-101.423152,51.621288,-101.428482,51.609405,-101.428598,51.580376,-101.428826');
+INSERT INTO `table_boundary` (table_name, max_latitude, min_latitude, max_longitude, min_longitude, max_grid_key, min_grid_key) VALUES ('mb_wa_range', 51.621356, 51.301836, -101.400051, -101.429135, 'WA-[13-*]-[27-30]', 'WA-[13-*]-[27-30]');
